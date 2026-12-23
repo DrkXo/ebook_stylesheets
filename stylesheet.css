@@ -1,0 +1,337 @@
+/* Reader-safe base (let the reader control line height, alignment override, and page margins) */
+body {
+    font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", "Noto Serif", "Liberation Serif", "DejaVu Serif", Georgia, "Times New Roman", serif;
+    font-size: 1.1em;
+    color: inherit;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    -epub-hyphens: auto;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    widows: 2;
+    orphans: 2;
+}
+
+/* Clean prose rhythm (moderate block spacing for e-ink & mobile readability) */
+p {
+    font-size: 1em;
+    text-align: justify;
+    margin: 0 0 0.6em 0;
+    text-indent: 0;
+}
+
+/* IMPORTANT:
+ *  Do NOT hide .calibre2 globally.
+ *  Calibre uses "calibre2" for normal paragraph text in many books, while
+ *  others use it on <body>, <a>, or <em>. Keep it element-scoped (p.calibre2)
+ *  and without !important so reader overrides and :empty both work. */
+p.calibre2 {
+    display: block;
+    visibility: visible;
+    height: auto;
+    font-size: 1em;
+    text-align: justify;
+    margin: 0 0 0.6em 0;
+    padding: 0;
+    border: 0;
+    text-indent: 0;
+}
+
+/* Hides truly empty <p class="calibre2"></p> spacers (will not catch &nbsp; spacers) */
+p.calibre2:empty {
+    display: none;
+}
+
+blockquote > p:last-child,
+li > p:last-child {
+    margin-bottom: 0;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans", "Liberation Sans", "DejaVu Sans", "Helvetica Neue", Arial, sans-serif;
+    font-weight: bold;
+    line-height: 1.25;
+    text-align: left;
+    margin: 1.8em 0 0.7em 0;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -epub-hyphens: none;
+    adobe-hyphenate: none;
+    break-after: avoid;
+    page-break-after: avoid;
+    -webkit-column-break-after: avoid;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+h1 {
+    font-size: 1.8em;
+    text-align: center;
+    border-bottom: 1px solid #888888;
+    border-bottom-color: currentColor;
+    padding-bottom: 0.25em;
+}
+
+/* When h2 immediately follows h1, show a single underline beneath h2 */
+h1:has(+ h2) {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+h2 {
+    font-size: 1.45em;
+    border-bottom: 1px solid #888888;
+    border-bottom-color: currentColor;
+    padding-bottom: 0.25em;
+}
+
+h1 + h2 {
+    margin-top: 0.5em;
+}
+
+h3, h4, h5, h6 {
+    margin-top: 1.4em;
+    margin-bottom: 0.55em;
+}
+
+h3 {
+    font-size: 1.25em;
+}
+
+h4 {
+    font-size: 1.1em;
+}
+
+h5 {
+    font-size: 1em;
+}
+
+h6 {
+    font-size: 0.95em;
+    font-style: italic;
+}
+
+/* Quotes, lists, rules */
+blockquote {
+    font-size: 1em;
+    text-align: left;
+    border-left: 3px solid #888888;
+    border-left-color: currentColor;
+    padding-left: 1em;
+    margin: 1.1em 0 1.1em 0.6em;
+    font-style: italic;
+}
+
+blockquote em,
+blockquote i,
+blockquote cite {
+    font-style: normal;
+}
+
+ul, ol {
+    font-size: 1em;
+    text-align: left;
+    padding-left: 1.8em;
+    margin: 0 0 0.9em 0;
+}
+
+li {
+    margin-bottom: 0.35em;
+}
+
+li ul,
+li ol {
+    margin: 0.35em 0;
+}
+
+hr {
+    border: 0;
+    border-top: 1px solid #888888;
+    border-top-color: currentColor;
+    background: transparent;
+    height: 0;
+    opacity: 0.35;
+    margin: 2em auto;
+    width: 50%;
+    clear: both;
+}
+
+/* Links & footnotes */
+a[href] {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+    word-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+sup, sub {
+    font-size: 0.75em;
+    line-height: 0;
+    position: relative;
+    vertical-align: baseline;
+}
+
+sup {
+    top: -0.45em;
+}
+
+sub {
+    bottom: -0.25em;
+}
+
+/* Media, figures & tables */
+img, svg, video {
+    max-width: 100%;
+    height: auto;
+}
+
+img {
+    width: auto;
+    max-height: 92vh;
+}
+
+img.inline {
+    display: inline;
+    margin: 0;
+    vertical-align: middle;
+}
+
+figure {
+    margin: 1em 0;
+    break-inside: avoid;
+    page-break-inside: avoid;
+    -webkit-column-break-inside: avoid;
+}
+
+figure img,
+div.img_container_c img,
+p > img:only-child {
+    display: block;
+    margin: 0.6em auto;
+}
+
+figure img {
+    max-height: 82vh;
+}
+
+figcaption {
+    font-size: 0.9em;
+    line-height: 1.35;
+    text-align: center;
+    margin-top: 0.4em;
+}
+
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 100%;
+    margin: 1.2em 0;
+    font-size: 0.9em;
+    line-height: 1.35;
+    text-align: left;
+}
+
+thead {
+    display: table-header-group;
+}
+
+tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+}
+
+th, td {
+    padding: 0.4em 0.55em;
+    vertical-align: top;
+    border-bottom: 1px solid #888888;
+    border-bottom-color: currentColor;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+}
+
+/* Code */
+code, pre, kbd, samp {
+    font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, "Noto Sans Mono", "Liberation Mono", "DejaVu Sans Mono", monospace;
+    font-size: 0.88em;
+    text-align: left;
+    hyphens: none;
+    -webkit-hyphens: none;
+    -epub-hyphens: none;
+    adobe-hyphenate: none;
+}
+
+pre {
+    line-height: 1.4;
+    margin: 1em 0;
+    padding: 0.75em 0.9em;
+    border-left: 3px solid #888888;
+    border-left-color: currentColor;
+    background-color: rgba(128, 128, 128, 0.08);
+    tab-size: 4;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+}
+
+pre code {
+    font-size: 1em;
+}
+
+/* Common Calibre / EPUB semantic helpers */
+.italic {
+    font-style: italic;
+}
+
+.bold {
+    font-weight: bold;
+}
+
+.underline {
+    text-decoration: underline;
+}
+
+.center {
+    text-align: center;
+    text-indent: 0;
+}
+
+.indent {
+    text-indent: 1.4em;
+}
+
+.noindent,
+.no-indent {
+    text-indent: 0;
+}
+
+div.img_container_c {
+    display: block;
+    text-align: center;
+    margin: 0.6em 0;
+    padding: 0;
+}
+
+div.svg_outer,
+div.svg_inner {
+    display: block;
+    text-align: center;
+    margin: 0;
+    padding: 0;
+}
+
+div.linegroup {
+    margin: 1em 0;
+}
+
+div.mbp_pagebreak,
+div.mbppagebreak {
+    page-break-before: always;
+    break-before: page;
+    height: 0;
+    margin: 0;
+    padding: 0;
+}
