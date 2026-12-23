@@ -163,3 +163,60 @@ for f in ./input/*.epub; do
     --preserve-cover-aspect-ratio
 done
 ```
+
+---
+
+## Updating Book Metadata (`ebook-meta`)
+
+Calibre also includes `ebook-meta` for reading or updating metadata without reconverting the book.
+
+### Inspect metadata
+
+```bash
+ebook-meta "book.epub"
+```
+
+### Update common fields (in place)
+
+```bash
+ebook-meta "book.epub" \
+  --title "New Title" \
+  --authors "Author One & Author Two" \
+  --tags "fiction,classic,drama" \
+  --comments "Short description / synopsis." \
+  --language en \
+  --publisher "Publisher Name" \
+  --series "Series Name" \
+  --index 1
+```
+
+- `--title`: book name/title.
+- `--authors`: separate multiple authors with `&`.
+- `--tags`: comma-separated.
+- `--comments`: description/synopsis (plain text or HTML).
+- `ebook-meta` edits the file **in place**; keep a copy if you need the original.
+
+### OPF round-trip (bulk / precise edits)
+
+```bash
+ebook-meta "book.epub" --to-opf "meta.opf"
+# edit meta.opf
+ebook-meta "book.epub" --from-opf "meta.opf"
+```
+
+### Set metadata during conversion
+
+If you are already running `ebook-convert`, you can set metadata in the same command (this rewrites the book):
+
+```bash
+ebook-convert "input.epub" "output.epub" \
+  --title "New Title" \
+  --authors "Author One" \
+  --tags "tag1,tag2" \
+  --comments "Description" \
+  --extra-css "./stylesheet.css" \
+  --disable-font-rescaling \
+  --minimum-line-height 0 \
+  --filter-css "line-height" \
+  --preserve-cover-aspect-ratio
+```
